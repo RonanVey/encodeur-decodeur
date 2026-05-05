@@ -1,0 +1,26 @@
+CC := gcc
+STD :=-std=c17
+SRC := src/
+INC := include/
+LIB := lib/
+BIN:= bin/
+LPATH:= ../Codec/
+
+LFLAGS:= -Wl,-rpath,$(LPATH)lib -L$(LPATH)lib -ldif
+PFLAGS :=-I $(INC) -I $(LPATH)include
+CFLAGS :=-Wall -O2
+
+
+$(BIN)%.o : $(SRC)%.c
+	$(CC) $< -c $(STD) $(PFLAGS) $(CFLAGS) -o $@
+
+% : %.o
+	$(CC) $< $(LFLAGS) -o $@
+
+#ecrire ici les .o
+codec : $(BIN)codec.o
+	$(CC) $^ $(LFLAGS) -o $(BIN)codec
+
+
+clean :
+	rm -f $(BIN)/*

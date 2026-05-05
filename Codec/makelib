@@ -1,0 +1,15 @@
+CC:=gcc
+STD:=-std=c17
+SRC:=src/
+INC:=include/
+LIB:=lib/
+
+PFLAGS:=-I $(INC)
+CFLAGS:=-Wall -O2 -fPIC
+LFLAGS:=-shared
+
+bin/%.o : $(SRC)%.c
+	$(CC) -c $(STD) $(PFLAGS) $(CFLAGS) $< -o $@
+
+dif:bin/dif.o bin/pnm.o bin/bitstream.o
+	$(CC) $(LFLAGS) $^ -o $(LIB)lib$@.so

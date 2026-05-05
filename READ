@@ -1,0 +1,62 @@
+AUTEURS
+PETRONIS DENIS
+VEY RONAN 
+Groupe : 2 
+
+DESCRIPTION DU PROJET 
+
+Ce projet est une application pour compresser en dif  et decompresser un dif en pnm
+
+Le codec est basé sur: 
+1 Transforme les image en image differentiel 
+2 L'encodage VLC de type Huffman
+
+Le projet est constitué de : 
+une bibliothque libdif.so contant pnmtodif et diftopnm
+une application executable 
+
+
+COMPILATION 
+
+Pour compiler 
+
+make-f makelib dif (depuis Codec)
+
+make-f makeapp codec (depuis App)
+
+
+UTILISATION 
+(depuis App) 
+./bin/codec <option> <fichier>
+Option : 
+-e Encodage Image vers DIF
+-d Decodage Dif vers PNM
+-v Active le mode verbeux
+-h affiche l'aide d'utilisation
+-t affiche la mesure du temps
+
+Exemple d'execution : 
+./bin/codec -d -v image.dif test.pnm
+./bin/codec -e  -v test.pnm image.dif
+./bin/codec -h 
+
+REPARTION DU TRAVAIL
+
+On s'est repartit equitablement, en effet 
+un a fais la partie encodage et l'autre la partie decodage
+En commun nous avons realiser le main et les options
+
+Ce qui fonctionne : 
+L'encodage et le decodage
+Le mode verbeux qui calcule le taux de compression 
+Decodage marche avec des intervalles differente.
+
+Difficulté rencontrer : 
+Il y a un probleme quand on met de pnm a dif, si l'image est pas valide on obtient un segt fault
+le probleme avec le checkfile.
+
+Choix d'implementation: 
+Nous avons decider au pnmtodif de transformer a l'interieur de la fonction l'image directement en pnm
+
+
+
